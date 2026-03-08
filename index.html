@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, любимая Мама!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px; /* Добавил отступы */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh; /* Изменил с height на min-height */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Изменил с center на flex-start */
+            overflow-y: auto; /* Разрешаю вертикальную прокрутку */
+            overflow-x: hidden; /* Запрещаю горизонтальную */
+            text-align: center;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            margin: 20px auto; /* Добавил отступы сверху и снизу */
+        }
+
+        /* Кнопка */
+        .flower-btn {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 20px 40px;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 154, 158, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 100px auto; /* Увеличил отступ сверху для центрирования */
+            outline: none;
+        }
+
+        .flower-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 154, 158, 0.6);
+        }
+
+        .flower-icon {
+            font-size: 30px;
+        }
+
+        /* Открытка */
+        .greeting-card {
+            display: none;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            margin: 20px 0 40px; /* Отступы сверху и снизу */
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .video-wrapper {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            background: #000; /* Черный фон пока видео грузится */
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            p { font-size: 1rem; }
+            .flower-btn { 
+                width: 90%; 
+                padding: 15px 30px;
+                font-size: 20px;
+                margin: 80px auto;
+            }
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Экран с кнопкой -->
+        <div id="start-screen">
+            <button class="flower-btn" onclick="openGift()">
+                <span class="flower-icon">💐</span>
+                <span>Нажми, чтобы получить подарок</span>
+            </button>
+        </div>
+
+        <!-- Экран с открыткой -->
+        <div id="card-screen" class="greeting-card">
+            <h1>Любимая Мама! ❤️</h1>
+            <p>
+                С праздником весны, красоты и нежности!<br>
+                Ты — самый дорогой человек в моей жизни.<br>
+                Пусть каждый твой день будет наполнен улыбками!
+            </p>
+            
+            <div class="video-wrapper">
+                <!-- Убрали playbackRate из HTML, будем ставить через JS -->
+                <video id="myVideo" controls playsinline muted loop>
+                    <source src="Денис-10.mp4" type="video/mp4">
+                    Ваш браузер не поддерживает видео.
+                </video>
+            </div>
+            
+            <p style="font-size: 0.9rem; color: #888;">С любовью, от Дениса</p>
+        </div>
+    </div>
+
+    <script>
+        function openGift() {
+            const startScreen = document.getElementById('start-screen');
+            const cardScreen = document.getElementById('card-screen');
+            const video = document.getElementById('myVideo');
+
+            // 1. Скрываем кнопку
+            startScreen.style.display = 'none';
+
+            // 2. Показываем открытку
+            cardScreen.style.display = 'block';
+
+            // 3. Прокручиваем страницу вверх для просмотра открытки
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // 4. ВАЖНО: Принудительно ставим скорость 0.5 (в 2 раза медленнее)
+            // Это нужно сделать ДО запуска play()
+            video.playbackRate = 0.5;
+
+            // 5. Запускаем видео
+            video.play().catch(error => {
+                console.log("Автовоспроизведение заблокировано браузером, нужно нажать Play вручную");
+            });
+        }
+    </script>
+
+</body>
+</html>
